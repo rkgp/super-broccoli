@@ -176,7 +176,7 @@
       "stations": [
         {
           "id": "portable-radar", "org": "Own build", "name": "Portable radar",
-          "kicker": "A mmWave radar that shows people moving around it, on a power bank.",
+          "kicker": "A battery radar that tracks people nearby.",
           "stats": [],
           "did": [
             "An HLK-LD2450 radar sensor, an ESP32-S3 and a small TFT display, drawn as a classic radar scope.",
