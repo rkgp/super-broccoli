@@ -217,11 +217,17 @@
           "kicker": "Where the space station is, right now.",
           "stats": [],
           "did": [
-            "A Raspberry Pi 4 with a 7-inch touchscreen, in a Matrix theme.",
-            "Tracks the ISS in real time with SGP4 orbit calculations."
+            "A Raspberry Pi 4 with a 7-inch touchscreen, Matrix-themed, with a live globe.",
+            "Tracks the ISS in real time with SGP4: the country below, the nearest city and the crew on board."
           ],
           "tools": ["Raspberry Pi", "Python"],
-          "viz": "orbit"
+          "viz": "orbit",
+          "media": [
+            { "src": "assets/img/iss-console.webp", "alt": "A laptop showing the AI chat used to build the console, next to the Raspberry Pi touchscreen running it", "caption": "Built with an AI assistant: the chat on the laptop, the console running beside it.", "pos": "40% 50%" },
+            { "src": "assets/img/iss-console-2.webp", "alt": "The first version of the ISS console: green Matrix-style text showing the station over Kazakhstan", "caption": "Version one: Matrix rain and live ISS data." },
+            { "src": "assets/img/iss-console-3.webp", "alt": "A blue version of the console with a globe marking the ISS over Brazil", "caption": "A live globe marks where the station is." },
+            { "src": "assets/img/iss-console-4.webp", "alt": "The console open as a web page on a laptop in a train, the ISS over Tuvalu", "caption": "It also runs as a web page, here on the train." }
+          ]
         },
         {
           "id": "chess-commentator", "org": "Work in progress", "name": "Chess commentator",
