@@ -188,7 +188,7 @@
         },
         {
           "id": "pala-note", "org": "Own build", "name": "Pala Note",
-          "kicker": "A voice recorder whose notes land in Obsidian.",
+          "kicker": "An AI voice recorder that files its own notes.",
           "stats": [],
           "did": [
             "An ESP32-S3 recorder, transcription on a Raspberry Pi, then sync to Obsidian.",
