@@ -254,13 +254,73 @@
   function mediaHtml(st, L) {
     let h = '';
     if (st.viz && window.Diagrams) h += '<canvas class="viz" data-viz="' + esc(st.viz) + '" role="img" aria-label="' + esc(window.Diagrams.describe(st.viz)) + '"></canvas>';
-    const media = st.media || [];
-    const fig = (m) => '<figure class="shot' + (m.src ? '' : ' ph') + '">' + (m.src ? '<img src="' + esc(m.src) + '" alt="' + esc(m.alt || '') + '" loading="lazy">' : '<figcaption>' + esc(m.caption || 'Photo follows') + '</figcaption>') + '</figure>';
-    if (media.length) h += fig(media[0]);
-    if (media.length > 1) h += '<div class="thumbs">' + media.slice(1).map(fig).join('') + '</div>';
+    const media = (st.media || []).filter((m) => m.src);
+    SHOTS = media;
+    // Photos sit in a row of small boxes under the animation; a tap opens them full screen.
+    if (media.length) h += '<div class="thumbs n' + Math.min(media.length, 4) + '">' + media.map((m, i) =>
+      '<button type="button" class="shot" data-shot="' + i + '" aria-label="Open photo ' + (i + 1) + ' of ' + media.length + ': ' + esc(m.alt || '') + '">' +
+      '<img src="' + esc(m.src) + '" alt="" loading="lazy" decoding="async"' + (m.pos ? ' style="object-position:' + esc(m.pos) + '"' : '') + '></button>').join('') + '</div>';
     return h;
   }
+
+  // ---------- full-screen photo viewer ----------
+  let SHOTS = [];
+  const LB = { el: null, i: 0, back: null };
+  function lbBuild() {
+    const el = document.createElement('div');
+    el.className = 'lightbox'; el.hidden = true;
+    el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Photo');
+    el.innerHTML = '<figure class="lb-fig"><img class="lb-img" alt=""><figcaption class="lb-cap"></figcaption></figure>' +
+      '<button type="button" class="lb-btn lb-close" aria-label="Close photo">✕</button>' +
+      '<button type="button" class="lb-btn lb-prev" aria-label="Previous photo">‹</button>' +
+      '<button type="button" class="lb-btn lb-next" aria-label="Next photo">›</button>' +
+      '<div class="lb-count" aria-live="polite"></div>';
+    document.body.appendChild(el);
+    el.addEventListener('click', function (ev) {
+      if (ev.target.closest('.lb-close') || ev.target === el) lbClose();
+      else if (ev.target.closest('.lb-prev')) lbShow(LB.i - 1);
+      else if (ev.target.closest('.lb-next')) lbShow(LB.i + 1);
+    });
+    let sx = null, sy = 0;
+    el.addEventListener('touchstart', function (ev) { const t = ev.touches[0]; sx = t.clientX; sy = t.clientY; }, { passive: true });
+    el.addEventListener('touchend', function (ev) {
+      if (sx === null) return; const t = ev.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; sx = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) lbShow(LB.i + (dx < 0 ? 1 : -1));
+      else if (dy > 90 && Math.abs(dy) > Math.abs(dx)) lbClose();
+    });
+    LB.el = el;
+  }
+  function lbShow(i) {
+    const n = SHOTS.length; if (!n) return;
+    LB.i = (i + n) % n; const m = SHOTS[LB.i], el = LB.el;
+    const img = el.querySelector('.lb-img'); img.src = m.src; img.alt = m.alt || '';
+    el.querySelector('.lb-cap').textContent = m.caption || '';
+    el.querySelector('.lb-count').textContent = n > 1 ? (LB.i + 1) + ' / ' + n : '';
+    el.classList.toggle('single', n < 2);
+  }
+  function lbOpen(i) {
+    if (!LB.el) lbBuild();
+    LB.back = document.activeElement; lbShow(i);
+    LB.el.hidden = false; requestAnimationFrame(function () { LB.el.classList.add('on'); });
+    LB.el.querySelector('.lb-close').focus({ preventScroll: true });
+    track('Photo', { station: S.at ? LINES[S.at.l].stations[S.at.i].id : '' });
+  }
+  function lbClose() {
+    if (!LB.el || LB.el.hidden) return;
+    LB.el.classList.remove('on'); LB.el.hidden = true;
+    if (LB.back && LB.back.focus) LB.back.focus({ preventScroll: true });
+  }
+  document.addEventListener('keydown', function (ev) {
+    if (!LB.el || LB.el.hidden) return;
+    if (ev.key === 'Escape') lbClose();
+    else if (ev.key === 'ArrowRight') lbShow(LB.i + 1);
+    else if (ev.key === 'ArrowLeft') lbShow(LB.i - 1);
+    else if (ev.key === 'Tab') { const f = [...LB.el.querySelectorAll('button')].filter((b) => b.offsetParent); const k = f.indexOf(document.activeElement); ev.preventDefault(); f[(k + (ev.shiftKey ? -1 : 1) + f.length) % f.length].focus(); }
+    else return;
+    ev.preventDefault(); ev.stopImmediatePropagation();
+  }, true);
   function renderStation() {
+    lbClose();
     const at = S.at, L = LINES[at.l], st = L.stations[at.i]; let n = 0;
     const nx = nextServed(at), pv = prevServed(at);
     const others = LINES.filter((O) => O.li !== at.l);
@@ -735,6 +795,7 @@
       if (b.dataset.board) { track('Board', { line: LINES[+b.dataset.board].key }); go({ l: +b.dataset.board, i: 0 }); }
       else if (b === contactbtn) { const open = contactmenu.hidden; contactmenu.hidden = !open; b.setAttribute('aria-expanded', open ? 'true' : 'false'); if (open) track('Contact'); }
       else if (b.dataset.go) { if (b.dataset.switch) track('Switch line', { to: LINES[parse(b.dataset.go).l].key }); go(parse(b.dataset.go)); }
+      else if (b.dataset.shot) lbOpen(+b.dataset.shot);
       else if (b.dataset.jump) jump(parse(b.dataset.jump));
       else if (b.dataset.about) { if (S.busy || S.travel) return; if (S.at || S.overview) jump(null); openAbout(); }
       else if (b === mapbtn) { if (!S.travel && !S.busy) setOverview(!S.overview); }

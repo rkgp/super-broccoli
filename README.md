@@ -65,7 +65,7 @@ marked `[internal]` in the bank.
 |---|---|
 | Format | WebP for photos; MP4 (H.264, muted) for clips |
 | Size | 1600 px on the long side, about 200 KB per photo; clips under 10 seconds and 2 MB |
-| Shape | Main photo 4:3, build photos 16:10; the site crops to fit |
+| Shape | Any; photos show as a row of small 4:3 boxes under the animation (`pos` sets the crop focus) and open full size on tap |
 | Name | `assets/img/<station-id>.webp`, then `<station-id>-2.webp`, `-3.webp` |
 | Text | Every photo needs `alt` text; the build refuses a photo without it |
 | Rights | Only your own photos. No screenshots from employer systems |
