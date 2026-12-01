@@ -193,7 +193,7 @@
           "did": [
             "An ESP32-S3 recorder, transcription on a Raspberry Pi, then sync to Obsidian.",
             "A second pipeline reads handwritten reMarkable notes with OCR.",
-            "Pocket-sized: a Waveshare ESP32-S3 board with a 1.54-inch e-paper screen, in its stock case."
+            "Pocket-sized: a Waveshare ESP32-S3 board with a 1.54-inch e-paper screen."
           ],
           "tools": ["ESP32-S3", "Raspberry Pi", "OCR"],
           "viz": "voice"
