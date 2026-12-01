@@ -200,7 +200,8 @@
           "media": [
             { "src": "assets/img/pala-note.webp", "alt": "Pala Note in my hand, its e-paper screen showing SYNCING 0 / 2", "caption": "Syncing two recordings to the Raspberry Pi." },
             { "src": "assets/img/pala-note-2.webp", "alt": "Pala Note showing its status screen, with the Arduino code behind it", "caption": "Status screen, with the firmware behind it." },
-            { "src": "assets/img/pala-note-3.webp", "alt": "A handwritten reMarkable page next to the same note as text in Obsidian", "caption": "Handwriting on the reMarkable becomes a tagged note in Obsidian.", "pos": "30% 50%" }
+            { "src": "assets/img/pala-note-3.webp", "alt": "A handwritten reMarkable page next to the same note as text in Obsidian", "caption": "Handwriting on the reMarkable becomes a tagged note in Obsidian.", "pos": "30% 50%" },
+            { "src": "assets/img/pala-note-4.webp", "alt": "Obsidian graph view: clusters of notes, each linked to a central hub", "caption": "My notes in Obsidian's graph view." }
           ]
         },
         {
