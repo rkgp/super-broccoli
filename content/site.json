@@ -186,10 +186,11 @@
           "tools": ["ESP32-S3", "mmWave radar"],
           "viz": "radar",
           "media": [
-            { "src": "assets/img/portable-radar.webp", "alt": "The portable radar: a black case with a small screen on the front showing one target at 3.17 m", "caption": "Finished: tracking one person at 3.17 metres." },
-            { "src": "assets/img/portable-radar-2.webp", "alt": "The radar on a dining table with a power bank strapped on top", "caption": "A power bank on top, so it runs anywhere.", "pos": "50% 62%" },
+            { "src": "assets/img/portable-radar-5.webp", "alt": "Work in progress on a table: the radar sensor hanging off the edge, wired to a breadboard and a lit screen, a power bank beside it", "caption": "Work in progress: sensor, microcontroller and screen wired up on the table.", "pos": "55% 40%" },
+            { "src": "assets/img/portable-radar-4.webp", "alt": "Inside the case: a breadboard with the microcontroller, wired to the sensor and the screen", "caption": "Moving into the case: the breadboard, wired to sensor and screen." },
             { "src": "assets/img/portable-radar-3.webp", "alt": "Back of the case with the HLK-LD2450 radar sensor in a cut-out", "caption": "The HLK-LD2450 mmWave sensor looks out through a cut-out in the back." },
-            { "src": "assets/img/portable-radar-4.webp", "alt": "Inside the case: a breadboard with the microcontroller, wired to the sensor and the screen", "caption": "Under the hood: the microcontroller on a breadboard, wired to sensor and screen." }
+            { "src": "assets/img/portable-radar.webp", "alt": "The portable radar: a black case with a small screen on the front showing one target at 3.17 m", "caption": "Finished: tracking one person at 3.17 metres." },
+            { "src": "assets/img/portable-radar-2.webp", "alt": "The radar on a dining table with a power bank strapped on top", "caption": "A power bank on top, so it runs anywhere.", "pos": "50% 62%" }
           ]
         },
         {

@@ -257,7 +257,7 @@
     const media = (st.media || []).filter((m) => m.src);
     SHOTS = media;
     // Photos sit in a row of small boxes under the animation; a tap opens them full screen.
-    if (media.length) h += '<div class="thumbs n' + Math.min(media.length, 4) + '">' + media.map((m, i) =>
+    if (media.length) h += '<div class="thumbs n' + Math.min(media.length, 5) + '">' + media.map((m, i) =>
       '<button type="button" class="shot" data-shot="' + i + '" aria-label="Open photo ' + (i + 1) + ' of ' + media.length + ': ' + esc(m.alt || '') + '">' +
       '<img src="' + esc(m.src) + '" alt="" loading="lazy" decoding="async"' + (m.pos ? ' style="object-position:' + esc(m.pos) + '"' : '') + '></button>').join('') + '</div>';
     return h;
