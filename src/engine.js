@@ -359,8 +359,8 @@
     stationEl.className = 'station about'; stationEl.style.setProperty('--line', C.ink);
     stInner.className = 'st-inner';
     let h = '<div class="st-head"><div class="tag rise" style="--i:' + (n++) + '"><i></i><span>' + esc(M.role) + '</span></div>';
-    h += '<h2 class="st-name rise" data-type style="--i:' + (n++) + '" aria-label="' + esc(M.name) + '">' + esc(M.name) + '</h2></div><div class="st-body">';
-    h += '<div class="ab-l">';
+    h += '<h2 class="st-name rise" data-type style="--i:' + (n++) + '" aria-label="' + esc(M.name) + '">' + esc(M.name) + '</h2>' + (A.photo ? '<img class="portrait pt-m" src="' + esc(A.photo.src) + '" alt="' + esc(A.photo.alt) + '" decoding="async">' : '') + '</div><div class="st-body">';
+    h += '<div class="ab-l">' + (A.photo ? '<img class="portrait pt-d" src="' + esc(A.photo.src) + '" alt="' + esc(A.photo.alt) + '" decoding="async">' : '');
     A.paragraphs.forEach((p) => { h += '<p class="rise" style="--i:' + (n++) + '">' + esc(p) + '</p>'; });
     h += '<div class="rise" style="--i:' + (n++) + '"><h3>' + esc(A.howTitle) + '</h3><p>' + esc(A.how) + '</p></div>';
     h += '<div class="acts rise" style="--i:' + (n++) + '"><a class="btn primary" href="' + esc(M.linkedin) + '" target="_blank" rel="noopener" data-track="LinkedIn">Message me on LinkedIn</a>' + (M.email ? '<a class="btn" href="mailto:' + esc(M.email) + '" data-track="Email" data-email>Email me</a>' : '') + '<button class="btn" type="button" data-go="hub">Back to the map</button></div></div>';

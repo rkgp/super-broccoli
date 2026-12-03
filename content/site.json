@@ -18,6 +18,7 @@
   },
   "about": {
     "title": "About me",
+    "photo": { "src": "assets/img/portrait.webp", "alt": "Black-and-white portrait of Jorrit van der Veen" },
     "paragraphs": [
       "I build what makes procurement and finance teams more effective: AI and Python tools that turn messy data into decisions, dashboards people act on, and automations that multiply what a small team can do.",
       "My background is in supply chain (MSc, VU Amsterdam), with analyst roles close to the business: tenders and a data-driven pricing tool at C.H. Robinson, then advising the CFO with analytics at Tumble 'N Dry. At KPN, I moved from analysing procurement processes to building the solutions myself."
