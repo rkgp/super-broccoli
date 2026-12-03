@@ -120,8 +120,8 @@
             }
           ],
           "did": [
-            "Used my Contract AI tool to compare the payment terms in ~250,000 contract pages with our ERP.",
-            "Paying early ties up cash the company could use elsewhere: tens of millions of euros of yearly spend was affected.",
+            "Used my Contract AI tool to compare the payment terms in every contract with our ERP.",
+            "Paying early ties up cash the company could use elsewhere.",
             "Proposed the check as Procurement's representative in KPN's CFO working capital group, corrected terms with key suppliers and presented the results to the CFOs."
           ],
           "tools": [
@@ -214,7 +214,6 @@
           "kicker": "Eagle Eye: a contract app I built on ERP data.",
           "stats": [],
           "did": [
-            "Built with AI-assisted coding.",
             "Adds action and obligation tracking for contracts, suppliers and owners.",
             "Reads ERP contract data and keeps its own actions, so the ERP stays the system of record."
           ],
@@ -274,7 +273,7 @@
           "kicker": "PIA: an AI orchestrator of specialist agents.",
           "stats": [],
           "did": [
-            "Built and run the infrastructure behind PIA, the Procurement Intelligent Agent: a Copilot Studio AI orchestrator that routes questions to specialist sub-agents.",
+            "Built and run the entrance and infrastructure of PIA, the Procurement Intelligent Agent: one front door in Copilot Studio to a whole network of specialist agents.",
             "Help colleagues build their own sub-agents and set the quality bar for what joins the platform."
           ],
           "tools": [
@@ -290,7 +289,7 @@
           "kicker": "An AI agent: from idea to on-brand deck.",
           "stats": [],
           "did": [
-            "Built it to take an idea to a finished presentation or a one-slide animated explainer.",
+            "Built it to turn a rough brief into a finished presentation or a one-slide animated explainer.",
             "The outline is signed off first, and invented numbers are not allowed."
           ],
           "tools": [
@@ -415,8 +414,8 @@
           "media": [
             {
               "src": "assets/img/iss-console.webp",
-              "alt": "A laptop showing the AI chat used to build the console, next to the Raspberry Pi touchscreen running it",
-              "caption": "Built with an AI assistant: the chat on the laptop, the console running beside it.",
+              "alt": "A laptop next to the Raspberry Pi touchscreen running the ISS console",
+              "caption": "The console running next to the laptop during the build.",
               "pos": "40% 50%"
             },
             {
@@ -481,14 +480,13 @@
           "kicker": "My portfolio as a map you travel through.",
           "stats": [],
           "did": [
-            "Directed by me, coded with Claude Code: I set the brief, chose between mood boards and prototypes, and steered every detail.",
+            "Directed by me: I set the brief, chose between mood boards and prototypes, and steered every detail.",
             "Inspired by metro maps and space: every project is a station, and the view follows the line as you travel.",
             "Every station has its own animated diagram, drawn from scratch instead of screenshots; one content file feeds the whole map."
           ],
           "tools": [
             "JavaScript",
             "Motion design",
-            "Claude Code",
             "GitHub Actions"
           ],
           "viz": "site"

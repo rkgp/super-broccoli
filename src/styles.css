@@ -141,7 +141,7 @@ body.bleed .stage { border: 0; border-radius: 0; max-width: none; height: max(56
 .st-inner { max-width: 1080px; min-height: 100%; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "media" "body"; gap: 16px 56px; align-content: center; }
 .st-inner:not(.has-media) { grid-template-areas: "head" "body"; max-width: 860px; }
 @media (min-width: 940px) {
-  .st-inner.has-media { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); grid-template-areas: "head media" "body media"; align-items: start; }
+  .st-inner.has-media { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); grid-template-rows: 1fr auto auto 1fr; grid-template-areas: ". media" "head media" "body media" ". media"; align-items: start; }
   .st-inner.has-media .st-media { align-self: center; }
 }
 .st-head { grid-area: head; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
