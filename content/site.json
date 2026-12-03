@@ -109,7 +109,7 @@
           "id": "payment-terms",
           "org": "KPN",
           "name": "Early payments",
-          "kicker": "I found suppliers paid earlier than agreed.",
+          "kicker": "I found we paid suppliers earlier than agreed.",
           "stats": [
             {
               "n": "~250,000",
