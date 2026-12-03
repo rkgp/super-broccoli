@@ -136,6 +136,8 @@ body.bleed .stage { border: 0; border-radius: 0; max-width: none; height: max(56
 .has-review .station { padding-top: 124px; }
 @media (min-width: 760px) { .has-review .station { padding-top: 84px; } }
 .station.show { opacity: 1; pointer-events: auto; }
+/* Scrolling text fades out before it reaches the top buttons, instead of sliding under them. */
+.station { -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 58px, #000 78px); mask-image: linear-gradient(to bottom, transparent 0, transparent 58px, #000 78px); }
 .st-inner { max-width: 1080px; min-height: 100%; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "media" "body"; gap: 16px 56px; align-content: center; }
 .st-inner:not(.has-media) { grid-template-areas: "head" "body"; max-width: 860px; }
 @media (min-width: 940px) {
@@ -182,6 +184,17 @@ button.shot:hover, button.shot:focus-visible { border-color: var(--line); }
 button.shot:hover img, button.shot:focus-visible img { transform: scale(1.04); filter: none; }
 button.shot:focus-visible { outline: 2px solid var(--line); outline-offset: 2px; }
 
+.mailbox { position: fixed; inset: 0; z-index: 110; display: flex; align-items: center; justify-content: center; padding: 16px; background: color-mix(in srgb, var(--space) 70%, transparent); backdrop-filter: blur(4px); opacity: 0; transition: opacity .2s ease; }
+.mailbox.on { opacity: 1; }
+.mailbox[hidden] { display: none; }
+.mb-card { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 12px; width: min(400px, 100%); padding: 22px 20px 20px; background: var(--panel); border: 1px solid var(--rule); border-radius: var(--radius); box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+.mb-label { font: 500 12px var(--mono); color: var(--dim); }
+.mb-addr { box-sizing: border-box; width: 100%; min-width: 0; text-overflow: ellipsis; min-height: 44px; padding: 0 12px; font: 500 16px var(--mono); color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); border: 1px solid var(--rule); border-radius: 10px; }
+.mb-addr::selection { background: color-mix(in srgb, var(--ink) 30%, transparent); }
+.mb-copy { justify-content: center; min-height: 44px; }
+.mb-copy.done { opacity: .85; }
+.mb-close { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent; color: var(--dim); font-size: 16px; cursor: pointer; }
+.mb-close:hover, .mb-close:focus-visible { color: var(--ink); background: color-mix(in srgb, var(--ink) 10%, transparent); outline: none; }
 .lightbox { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 56px 72px; background: color-mix(in srgb, var(--space) 94%, transparent); backdrop-filter: blur(6px); opacity: 0; transition: opacity .25s ease; }
 .lightbox.on { opacity: 1; }
 .lightbox[hidden] { display: none; }

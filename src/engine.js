@@ -350,7 +350,7 @@
       h += '<button class="btn' + (nx < 0 && k === 0 ? ' primary' : '') + '" type="button" data-go="' + O.li + ':0" data-switch="1"><i style="background:' + O.color + '"></i>Switch to ' + esc(O.title) + '</button>';
     });
     h += '</div>';
-    if (nx < 0) h += '<div class="why rise" style="--i:' + (n++) + '">End of the ' + esc(L.title) + ' line. Like what you see? <a href="' + esc(SITE.meta.linkedin) + '" target="_blank" rel="noopener" data-track="LinkedIn">Get in touch on LinkedIn</a>' + (SITE.meta.email ? ' or <a href="mailto:' + esc(SITE.meta.email) + '" data-track="Email">by email</a>' : '') + '.</div>';
+    if (nx < 0) h += '<div class="why rise" style="--i:' + (n++) + '">End of the ' + esc(L.title) + ' line. Like what you see? <a href="' + esc(SITE.meta.linkedin) + '" target="_blank" rel="noopener" data-track="LinkedIn">Get in touch on LinkedIn</a>' + (SITE.meta.email ? ' or <a href="mailto:' + esc(SITE.meta.email) + '" data-track="Email" data-email>by email</a>' : '') + '.</div>';
     h += '</div>';
     stInner.innerHTML = h;
   }
@@ -363,7 +363,7 @@
     h += '<div class="ab-l">';
     A.paragraphs.forEach((p) => { h += '<p class="rise" style="--i:' + (n++) + '">' + esc(p) + '</p>'; });
     h += '<div class="rise" style="--i:' + (n++) + '"><h3>' + esc(A.howTitle) + '</h3><p>' + esc(A.how) + '</p></div>';
-    h += '<div class="acts rise" style="--i:' + (n++) + '"><a class="btn primary" href="' + esc(M.linkedin) + '" target="_blank" rel="noopener">Contact me on LinkedIn</a><button class="btn" type="button" data-go="hub">Back to the map</button></div></div>';
+    h += '<div class="acts rise" style="--i:' + (n++) + '"><a class="btn primary" href="' + esc(M.linkedin) + '" target="_blank" rel="noopener" data-track="LinkedIn">Message me on LinkedIn</a>' + (M.email ? '<a class="btn" href="mailto:' + esc(M.email) + '" data-track="Email" data-email>Email me</a>' : '') + '<button class="btn" type="button" data-go="hub">Back to the map</button></div></div>';
     h += '<div class="cols ab-r rise" style="--i:' + (n++) + '"><div><h3>Experience</h3><ul class="tl">' + A.experience.map((x) => '<li><b>' + esc(x.role) + '</b><span>' + esc(x.org) + ' · ' + esc(x.period) + '</span></li>').join('') + '</ul></div>';
     h += '<div><h3>Education</h3><ul class="tl">' + A.education.map((x) => '<li><b>' + esc(x.what) + '</b><span>' + esc(x.period) + '</span></li>').join('') + '</ul>';
     h += '<h3 style="margin-top:18px">Works with</h3><div class="tools">' + A.skills.map((t) => '<span>' + esc(t) + '</span>').join('') + '</div>';
@@ -481,7 +481,7 @@
       });
       h += '</div></div>';
     });
-    h += '<a class="link" href="' + esc(M.linkedin) + '" target="_blank" rel="noopener">Contact me on LinkedIn</a>' + (M.privacy ? '<div class="fine">' + esc(M.privacy) + '</div>' : '');
+    h += '<a class="link" href="' + esc(M.linkedin) + '" target="_blank" rel="noopener" data-track="LinkedIn">Contact me on LinkedIn</a>' + (M.email ? ' · <a class="link" href="mailto:' + esc(M.email) + '" data-track="Email" data-email>Email</a>' : '') + (M.privacy ? '<div class="fine">' + esc(M.privacy) + '</div>' : '');
     sheet.innerHTML = h;
   }
   function renderPills() {
@@ -786,6 +786,54 @@
     else if (BYID[h]) jump(BYID[h]);
     else if (!h) jump(null);
   }
+  // ---------- email box: the address shown and selected, with one Copy button ----------
+  const MB = { el: null, back: null };
+  function mbBuild() {
+    const el = document.createElement('div');
+    el.className = 'mailbox'; el.hidden = true;
+    el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Email address');
+    el.innerHTML = '<div class="mb-card"><button type="button" class="mb-close" aria-label="Close">✕</button>' +
+      '<div class="mb-label">Email me at</div><input class="mb-addr" type="text" readonly spellcheck="false" aria-label="Email address">' +
+      '<button type="button" class="btn primary mb-copy">Copy</button></div>';
+    document.body.appendChild(el);
+    el.addEventListener('click', function (ev) {
+      if (ev.target === el || ev.target.closest('.mb-close')) mbClose();
+      else if (ev.target.closest('.mb-copy')) mbCopy();
+    });
+    MB.el = el;
+  }
+  function mbSelect() { const i = MB.el.querySelector('.mb-addr'); i.focus({ preventScroll: true }); i.select(); i.setSelectionRange(0, i.value.length); }
+  function mbOpen() {
+    if (!MB.el) mbBuild();
+    MB.back = document.activeElement;
+    const i = MB.el.querySelector('.mb-addr'); i.value = SITE.meta.email;
+    const b = MB.el.querySelector('.mb-copy'); b.textContent = 'Copy'; b.classList.remove('done');
+    MB.el.hidden = false; requestAnimationFrame(function () { MB.el.classList.add('on'); mbSelect(); });
+  }
+  function mbCopy() {
+    const b = MB.el.querySelector('.mb-copy'), v = SITE.meta.email;
+    const ok = function () { b.textContent = 'Copied ✓'; b.classList.add('done'); track('Email copy'); };
+    const fallback = function () { mbSelect(); try { if (document.execCommand('copy')) { ok(); return; } } catch (e) { /* ignore */ } b.textContent = 'Press Ctrl+C / ⌘C'; };
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(v).then(ok, fallback); return; } } catch (e) { /* ignore */ }
+    fallback();
+  }
+  function mbClose() {
+    if (!MB.el || MB.el.hidden) return;
+    MB.el.classList.remove('on'); MB.el.hidden = true;
+    if (MB.back && MB.back.focus) MB.back.focus({ preventScroll: true });
+  }
+  document.addEventListener('click', function (ev) {
+    const a = ev.target.closest('a[data-email]'); if (!a || !SITE.meta.email) return;
+    ev.preventDefault();
+    if (contactmenu && !contactmenu.hidden) { contactmenu.hidden = true; contactbtn.setAttribute('aria-expanded', 'false'); }
+    mbOpen();
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (!MB.el || MB.el.hidden) return;
+    if (ev.key === 'Escape') { mbClose(); ev.preventDefault(); ev.stopImmediatePropagation(); }
+    else if (ev.key === 'Tab') { const f = [...MB.el.querySelectorAll('button, input')]; const k = f.indexOf(document.activeElement); ev.preventDefault(); f[(k + (ev.shiftKey ? -1 : 1) + f.length) % f.length].focus(); }
+    else if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(ev.key)) ev.stopImmediatePropagation();
+  }, true);
   const contactbtn = $('contactbtn'), contactmenu = $('contactmenu');
   stage.addEventListener('click', function (ev) {
     const a = ev.target.closest('a[data-track]'); if (a) track(a.dataset.track);

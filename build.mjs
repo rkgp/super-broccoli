@@ -59,7 +59,7 @@ function contact() {
   if (!M.email) return `    <a class="chip contact" href="${esc(M.linkedin)}" target="_blank" rel="noopener" data-track="LinkedIn">Get in touch</a>`;
   return `    <div class="contactwrap">
       <button class="chip contact" type="button" id="contactbtn" aria-expanded="false" aria-controls="contactmenu">Get in touch</button>
-      <div class="contactmenu" id="contactmenu" hidden>${li}<a href="mailto:${esc(M.email)}" data-track="Email">Email</a></div>
+      <div class="contactmenu" id="contactmenu" hidden>${li}<a href="mailto:${esc(M.email)}" data-track="Email" data-email>Email</a></div>
     </div>`;
 }
 function body() {
@@ -82,8 +82,9 @@ ${contact()}
       <div class="cta">${esc(M.cta)}</div>
       <div class="links">
         <button class="link" type="button" data-about="1">${esc(site.about.title)}</button>
-        <a class="link" href="${esc(M.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
+        <a class="link" href="${esc(M.linkedin)}" target="_blank" rel="noopener" data-track="LinkedIn">LinkedIn</a>
+${M.email ? `        <a class="link" href="mailto:${esc(M.email)}" data-track="Email" data-email>Email</a>
+` : ''}      </div>
     </div>
   </div>
   <div class="station" id="station" hidden><div class="st-inner" id="st-inner"></div></div>
